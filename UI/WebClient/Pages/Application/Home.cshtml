@@ -1,0 +1,49 @@
+@page "/Home"
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div>
+    <header class="marketplace-header">
+        <div class="marketplace-logo">BM</div>
+        <span class="marketplace-name">Binus Marketplace</span>
+        <div class="marketplace-actions" aria-label="Account actions">
+            <button class="notification-button" type="button" aria-label="Notifications">&#128276;</button>
+            <button class="profile-button" id="headerProfileButton" type="button" aria-label="Profile">
+                <img id="headerProfileImage" alt="Profile picture" hidden />
+                <span id="headerProfileFallback">&#128100;</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="home-content">
+        <section class="listing-section" aria-labelledby="my-listings-title">
+            <div class="section-heading">
+                <h1 id="my-listings-title">My Listings</h1>
+                <button class="create-listing-button" type="button" onclick="window.location.href='/CreateListing'">+ Create Listing</button>
+            </div>
+
+            <input class="listing-search" id="myListingsSearch" type="search" placeholder="Search in My Listings..." aria-label="Search in My Listings" />
+
+            <div class="my-listings-grid" id="myListingsGrid"></div>
+
+            <nav class="pagination" id="myListingsPagination"
+                aria-label="My Listings pagination">
+            </nav>
+        </section>
+
+        <section class="listing-section marketplace-section" aria-labelledby="marketplace-title">
+            <h1 id="marketplace-title" class="marketplace-title">Marketplace</h1>
+            <input class="listing-search marketplace-search" id="marketplaceSearch" type="search" placeholder="Search items in Marketplace..." aria-label="Search items in Marketplace" />
+
+            <div class="marketplace-grid" id="marketplaceGrid"></div>
+
+            <nav class="pagination" id="marketplacePagination"
+                aria-label="Marketplace pagination">
+            </nav>
+        </section>
+    </main>
+</div>
+
+<script src="~/js/header.js" asp-append-version="true"></script>
+<script src="~/js/Home.js" asp-append-version="true"></script>

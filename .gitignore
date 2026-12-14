@@ -1,0 +1,21 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# .NET build files
+**/bin/
+**/obj/
+
+# Test results
+TestResults/
+
+# Local environment and secret files
+.env
+.env.*
+secrets.json
+
+# Logs
+*.log

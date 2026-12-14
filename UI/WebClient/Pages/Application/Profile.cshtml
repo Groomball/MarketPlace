@@ -1,0 +1,162 @@
+@page "/Profile"
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div>
+    <header class="marketplace-header">
+        <div class="marketplace-logo">BM</div>
+        <span class="marketplace-name">Binus Marketplace</span>
+        <div class="marketplace-actions" aria-label="Account actions">
+            <button class="notification-button" type="button" aria-label="Notifications">&#128276;</button>
+            <button class="profile-button" id="headerProfileButton" type="button" aria-label="Profile">
+                <img id="headerProfileImage" alt="Profile picture" hidden />
+                <span id="headerProfileFallback">&#128100;</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="edit-product-content">
+        <div class="edit-product-toolbar">
+            <a class="back-btn" href="/Home">&larr; Back to Home</a>
+        </div>
+        
+        <section class="card edit-product-card profile-card" aria-labelledby="profile-title">
+            <h1 id="profile-title">Edit Profile</h1>
+
+            <form id="profileForm" class="profile-form" novalidate>
+
+                <section class="profile-picture-section">
+                    <div class="profile-picture-container">
+                        <img id="profileImagePreview"
+                            class="profile-image-preview"
+                            alt="Profile picture"
+                            hidden 
+                        />
+                        <span id="profileImageFallback" class="profile-image-fallback"> &#128100; </span>
+                    </div>
+
+                    <div class="profile-picture-details">
+                        <input type="file"
+                            id="profileImageInput"
+                            name="ProfileImage"
+                            accept=".jpg,.jpeg,.png"
+                            hidden 
+                        />
+                        <button type="button"
+                            id="changePhotoButton"
+                            class="change-photo-button">
+                            &#128247; Change Photo
+                        </button>
+                        <p>Format: JPG, PNG. Max size: 2MB.</p>
+                        <span class="error-message" id="profileImageError"></span>
+                    </div>
+                </section>
+
+                <div class="profile-divider"></div>
+
+                <section class="profile-information">
+                    <h2>Personal Information</h2>
+                    <div class="form-field">
+                        <label for="username">
+                            Username <span class="cannot-change">* Cannot be changed</span>
+                        </label>
+                        <input type="text"
+                            id="username"
+                            readonly
+                            class="readonly-field" 
+                        />
+                    </div>
+
+                    <div class="profile-name-row">
+
+                        <div class="form-field">
+                            <label for="firstName">First Name</label>
+                            <input type="text"
+                                id="firstName"
+                                name="FirstName"
+                                maxlength="100" 
+                            />
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="lastName">Last Name</label>
+                            <input type="text"
+                                id="lastName"
+                                name="LastName"
+                                maxlength="100" 
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel"
+                            id="phoneNumber"
+                            name="PhoneNumber"
+                            maxlength="40" 
+                        />
+                        <span class="error-message" id="phoneNumberError"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="Address" maxlength="500"></textarea>
+                        <span class="error-message" id="addressError"></span>
+                    </div>
+                    <button type="submit"
+                        class="profile-submit-button">
+                        Save Profile Changes
+                    </button>
+                </section>
+            </form>
+
+            <div class="profile-divider"></div>
+
+            <form id="changePasswordForm" class="profile-form" novalidate>
+                <section class="password-section">
+                    <h2>Reset Password</h2>
+                    <div class="form-field">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password"
+                            id="currentPassword"
+                            name="CurrentPassword"
+                            placeholder="Enter your current password" 
+                        />
+                        <span class="error-message" id="currentPasswordError"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="NewPassword" placeholder="Enter new password"/>
+                        <span class="error-message" id="newPasswordError"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="confirmNewPassword">Confirm New Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmNewPassword" 
+                            name="ConfirmNewPassword" 
+                            placeholder="Re-type new password" 
+                        />
+                        <span class="error-message" id="confirmNewPasswordError"></span>
+                    </div>
+                    <button type="submit" class="password-submit-button">Update Password</button>
+                </section>
+            </form>
+        </section>
+    </main>
+
+
+    <div class="popup-overlay" id="popupOverlay" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true"
+            aria-labelledby="popupTitle">
+            <h2 id="popupTitle">Notification</h2>
+            <p id="popupMessage"></p>
+            <button type="button" id="popupCloseButton">OK</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/header.js" asp-append-version="true"></script>
+<script src="~/js/Profile.js" asp-append-version="true"></script>

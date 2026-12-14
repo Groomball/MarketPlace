@@ -1,0 +1,84 @@
+@page "/Register"
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div>
+    <header class="marketplace-header">
+        <div class="marketplace-logo">BM</div>
+        <span class="marketplace-name">Binus Marketplace</span>
+    </header>
+
+    <main class="register-content">
+        <section class="card" aria-labelledby="register-title">
+            <h1 id="register-title">Register Account</h1>
+
+            <form id = "registerForm" class="register-form" novalidate>
+                <div class="form-field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" />
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="firstName">First Name</label>
+                        <input id="firstName" name="firstName" type="text" autocomplete="given-name" />
+                        <span class="error-message" id="firstNameError"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="lastName">Last Name</label>
+                        <input id="lastName" name="lastName" type="text" autocomplete="family-name" />
+                        <span class="error-message" id="lastNameError"></span>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="new-password" />
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="confirmPassword">Re-type Password</label>
+                    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" />
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="birthDate">Birth of Date (BOD)</label>
+                        <input id="birthDate" name="birthDate" type="date" />
+                        <span class="error-message" id="birthDateError"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="Male" selected>Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <span class="error-message" id="genderError"></span>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input id="phoneNumber" name="phoneNumber" type="tel" autocomplete="tel" />
+                    <span class="error-message" id="phoneNumberError"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" autocomplete="street-address"></textarea>
+                    <span class="error-message" id="addressError"></span>
+                </div>
+
+                <button class="btn1" type="submit">Register</button>
+            </form>
+
+            <button class="btn2" type="button" onclick="location.href = '/Login'">Back to Login</button>
+        </section>
+    </main>
+</div>
+
+<script src="~/js/Register.js" asp-append-version="true"></script>

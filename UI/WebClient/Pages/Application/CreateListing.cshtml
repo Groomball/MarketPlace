@@ -1,0 +1,115 @@
+@page "/CreateListing"
+@{
+    ViewData["Title"] = "Create Listing";
+}
+
+<div>
+    <header class="marketplace-header">
+        <div class="marketplace-logo">BM</div>
+        <span class="marketplace-name">Binus Marketplace</span>
+        <div class="marketplace-actions" aria-label="Account actions">
+            <button class="notification-button" type="button" aria-label="Notifications">&#128276;</button>
+            <button class="profile-button" id="headerProfileButton" type="button" aria-label="Profile">
+                <img id="headerProfileImage" alt="Profile picture" hidden />
+                <span id="headerProfileFallback">&#128100;</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="edit-product-content">
+        <div class="edit-product-toolbar">
+            <a class="back-btn" href="/Home">&larr; Back to My Listings</a>
+        </div>
+
+        <section class="card edit-product-card" aria-labelledby="create-listing-title">
+            <h1 id="create-listing-title">Create New Listing</h1>
+
+            <form class="edit-product-form" id="createListingForm" novalidate>
+
+                <section class="manage-photos" aria-labelledby="manage-photos-title">
+                    <h2 id="manage-photos-title">Upload Photos (Min 1, Max 10)</h2>
+
+                    <div id="imagesContainer" class="product-image-list"></div>
+
+                    <input
+                        type="file"
+                        id="imagesInput"
+                        accept=".jpg,.jpeg,.png"
+                        multiple
+                        hidden
+                    />
+
+                    <button type="button" id="addPhotoButton" class="photo-placeholder">
+                        + Add Photo
+                    </button>
+
+                    <p>
+                        Click X to remove a photo, or click "+ Add Photo"
+                        to upload more. JPG/PNG only, maximum 5 MB per image.
+                    </p>
+
+                    <span class="error-message" id="imageError"></span>
+                </section>
+
+                <div class="form-field">
+                    <label for="itemName">Item Name</label>
+                    <input
+                        id="itemName"
+                        name="Name"
+                        type="text"
+                        maxlength="100"
+                        placeholder="e.g. Mechanical Keyboard"
+                    />
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="price">Price (IDR)</label>
+                    <input
+                        id="price"
+                        name="Price"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="e.g. 1500000"
+                    />
+                    <span class="error-message" id="priceError"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="Description"
+                        maxlength="2000"
+                        placeholder="Describe the item's condition, features, etc."
+                    ></textarea>
+                    <span class="error-message" id="descriptionError"></span>
+                </div>
+
+                <div class="edit-product-actions">
+                    <button class="btn1" type="submit" id="createListingButton">
+                        Create Listing
+                    </button>
+
+                    <a class="btn2 edit-cancel-button" href="/Home">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <div class="popup-overlay" id="popupOverlay" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true"
+             aria-labelledby="popupTitle">
+            <h2 id="popupTitle">Notification</h2>
+            <p id="popupMessage"></p>
+            <button type="button" id="popupCloseButton">OK</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/header.js" asp-append-version="true"></script>
+<script src="~/js/CreateListing.js" asp-append-version="true"></script>

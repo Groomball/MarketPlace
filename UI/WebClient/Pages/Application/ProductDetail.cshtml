@@ -1,0 +1,99 @@
+@page "/ProductDetail"
+@{
+    ViewData["Title"] = "Product Detail";
+}
+
+<div>
+    <header class="marketplace-header">
+        <div class="marketplace-logo">BM</div>
+        <span class="marketplace-name">Binus Marketplace</span>
+        <div class="marketplace-actions" aria-label="Account actions">
+            <button class="notification-button" type="button" aria-label="Notifications">&#128276;</button>
+            <button class="profile-button" id="headerProfileButton" type="button" aria-label="Profile">
+                <img id="headerProfileImage" alt="Profile picture" hidden />
+                <span id="headerProfileFallback">&#128100;</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="product-detail-content">
+
+    <div class="detail-toolbar">
+
+        <a class="back-btn" id="backButton" href="/Home">&larr; Back to Marketplace</a>
+
+        <!-- Seller only can see this (look at js) -->
+        <section class="seller-actions" id="sellerActions" hidden>
+            <button type="button" id="markSoldButton">Mark as Sold</button>
+            <button type="button" id="deleteProductButton">Delete Product</button>
+        </section>
+
+    </div>
+
+    <article class="product-detail-card" aria-labelledby="product-title">
+
+        <!-- Seller only can see this (look at js) -->
+        <div class="product-card-actions">
+            <button type="button" id="editProductButton" class="btn2" hidden>
+                Edit Product
+            </button>
+        </div>
+            <section class="product-gallery" aria-label="Product images">
+                <div class="main-image-container">
+                    <img id="mainProductImage" alt="Product image" />
+                </div>
+                <div class="product-thumbnails" id="productThumbnails">
+                </div>
+            </section>
+
+            <section class="product-information">
+                <h1 id="product-title"></h1>
+                <p class="price-text" id="product-price"></p>
+                <p class="product-description" id="product-description"></p>
+            </section>
+
+
+            <!-- Buyer only can see this (look at js) -->
+            <section class="seller-card" id="sellerCard" aria-label="Seller information">
+                <div class="seller-avatar-container">
+                    <img class="seller-avatar" id="sellerAvatar" alt="Seller avatar" hidden />
+                    <span id="sellerAvatarFallback" class="seller-avatar-fallback">&#128100;</span>
+                </div>
+
+                <div>
+                    <p class="seller-name" id="sellerName"></p>
+                    <p class="seller-activity" id="sellerActivity"></p>
+                </div>
+            </section>
+
+
+            <section class="comments-section" aria-labelledby="comments-title">
+
+                <h2 id="comments-title">Comments</h2>
+                <form class="comment-form" id="commentForm">
+                    <label class="visually-hidden" for="comment-input">Write a comment</label>
+
+                    <input
+                        id="comment-input"
+                        name="comment"
+                        type="text"
+                        maxlength="500"
+                        placeholder="Ask a question about this item..."
+                    />
+
+                    <button type="submit" id="commentSubmitButton">Post</button>
+                </form>
+
+                <span class="error-message" id="commentError"></span>
+
+                <div class="comment-list" id="commentList"></div>
+
+            </section>
+
+        </article>
+
+    </main>
+</div>
+
+<script src="~/js/header.js" asp-append-version="true"></script>
+<script src="~/js/ProductDetail.js" asp-append-version="true"></script>
